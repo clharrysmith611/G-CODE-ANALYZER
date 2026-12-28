@@ -1,0 +1,88 @@
+name: Release
+
+on:
+  push:
+    tags: [ 'v*' ]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag to build and release (e.g. v1.0.0)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Determine version
+        id: ver
+        shell: pwsh
+        run: |
+          $tag = '${{ github.event.inputs.tag }}'
+          if (-not $tag) { $tag = '${{ github.ref_name }}' }
+          $version = $tag.TrimStart('v')
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+          "version=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Publish self-contained single-file (win-x64)
+        shell: pwsh
+        run: >
+          dotnet publish GcodeAnalyzer/GcodeAnalyzer.csproj -c Release -r win-x64
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true
+          -p:Version=${{ steps.ver.outputs.version }}
+          -o out/self-contained
+
+      - name: Publish framework-dependent (win-x64)
+        shell: pwsh
+        run: >
+          dotnet publish GcodeAnalyzer/GcodeAnalyzer.csproj -c Release -r win-x64
+          --self-contained false
+          -p:Version=${{ steps.ver.outputs.version }}
+          -o out/framework-dependent
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $v = '${{ steps.ver.outputs.version }}'
+          foreach ($d in 'self-contained', 'framework-dependent') {
+            Copy-Item LICENSE, README.md "out/$d/"
+            Get-ChildItem "out/$d" -Filter *.pdb | Remove-Item
+          }
+          Compress-Archive -Path out/self-contained/* -DestinationPath "GcodeAnalyzer-$v-win-x64-self-contained.zip"
+          Compress-Archive -Path out/framework-dependent/* -DestinationPath "GcodeAnalyzer-$v-win-x64-framework-dependent.zip"
+          Get-FileHash *.zip -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Set-Content SHA256SUMS.txt
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: G-CODE Analyzer ${{ steps.ver.outputs.tag }}
+          generate_release_notes: true
+          body: |
+            ## Downloads
+
+            | File | Description |
+            |------|-------------|
+            | `GcodeAnalyzer-${{ steps.ver.outputs.version }}-win-x64-self-contained.zip` | **Recommended.** Single `GcodeAnalyzer.exe`, no .NET install required. |
+            | `GcodeAnalyzer-${{ steps.ver.outputs.version }}-win-x64-framework-dependent.zip` | Smaller download; requires the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0). |
+
+            Unzip anywhere and run `GcodeAnalyzer.exe`. See the [README](https://github.com/${{ github.repository }}#readme) for full documentation and [CHANGELOG](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md) for changes.
+          files: |
+            GcodeAnalyzer-*.zip
+            SHA256SUMS.txt

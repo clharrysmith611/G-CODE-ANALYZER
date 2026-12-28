@@ -1,0 +1,47 @@
+# Visual Studio / .NET build output
+.vs/
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+[Ll]og/
+[Ll]ogs/
+TestResults/
+*.binlog
+
+# ClickOnce / publish output
+publish/
+app.publish/
+*.application
+setup.exe
+*.manifest
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+project.lock.json
+project.fragment.lock.json
+
+# Local archives, backups and one-off scripts
+*.zip
+*.backup
+*.Backup.tmp
+*.bak
+*.OLD[0-9][0-9][0-9].*
+rename_project.bat
+
+# OS / editor noise
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+.idea/
+.vscode/
