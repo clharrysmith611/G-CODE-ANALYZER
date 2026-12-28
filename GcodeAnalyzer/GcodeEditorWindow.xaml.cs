@@ -1540,8 +1540,8 @@ public partial class GcodeEditorWindow : Window
         {
             Title = "Save G-code File As",
             Filter = "G-code Files (*.nc;*.gcode;*.ngc;*.tap)|*.nc;*.gcode;*.ngc;*.tap|All Files (*.*)|*.*",
-            DefaultExt = ".nc",
-            FileName = _filePath != null ? Path.GetFileName(_filePath) : "untitled.nc"
+            DefaultExt = ".gcode",
+            FileName = _filePath != null ? Path.GetFileName(_filePath) : "untitled.gcode"
         };
 
         if (saveDialog.ShowDialog() == true)

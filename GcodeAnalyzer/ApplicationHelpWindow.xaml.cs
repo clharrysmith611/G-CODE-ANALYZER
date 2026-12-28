@@ -238,6 +238,8 @@ public partial class ApplicationHelpWindow : Window
             "Any text file containing G-code"
         );
 
+        AddParagraph("New files are saved with the .gcode extension by default. You can choose another extension in the Save dialog.");
+
         AddTip("The application automatically detects the file format based on content, not just the extension.");
     }
 
@@ -852,7 +854,7 @@ public partial class ApplicationHelpWindow : Window
         AddParameter("Save As (Ctrl+Shift+S)", "Save to a new file");
 
         AddSubHeader("Automatic Backups");
-        AddParagraph("When you save, the editor automatically creates a backup of the existing file with a versioned name (e.g., filename.OLD001.nc). This protects against accidental data loss.");
+        AddParagraph("When you save, the editor automatically creates a backup of the existing file with a versioned name (e.g., filename.OLD001.gcode). This protects against accidental data loss.");
 
         AddSubHeader("Unsaved Changes Warning");
         AddParagraph("If you try to close the editor with unsaved changes, you'll be prompted to save or discard your changes.");

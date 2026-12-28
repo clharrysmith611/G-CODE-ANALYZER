@@ -79,7 +79,7 @@ G-CODE Analyzer loads your `.nc`, `.gcode`, `.ngc` or `.tap` program and shows *
 - Dedicated G-code editor with line numbers, monospace font and **live error highlighting**.
 - **Undo / redo**, cut / copy / paste.
 - **Preview changes (F6)** in the 2D/3D views *without saving*.
-- **Automatic versioned backups** on every save (`part.OLD001.nc`, `part.OLD002.nc`, …).
+- **Automatic versioned backups** on every save (`part.OLD001.gcode`, `part.OLD002.gcode`, …).
 - **Find & Replace** with regular expressions, match case and whole word.
 - **Z-Value Parameter Editor**: bulk-edit Z, X, Y, F, S, P, T, M, E, A, B or Q values on every line at a given Z depth or depth range.
 - **Unit converter** (inches ↔ millimeters) that can insert results directly into your code.
@@ -353,6 +353,7 @@ Macros are inserted at the cursor with newlines handled automatically. See [MACR
 | Macros | `%APPDATA%\GcodeAnalyzer\macros.json` (plain JSON, safe to back up or share) |
 | Backups | Next to the edited file: `name.OLD001.ext`, `name.OLD002.ext`, … |
 | Supported extensions | `.nc`, `.gcode`, `.ngc`, `.tap` (any text file can be opened via *All Files*) |
+| Default save extension | `.gcode` for new files (any supported extension can be chosen in *Save As*) |
 
 ---
 

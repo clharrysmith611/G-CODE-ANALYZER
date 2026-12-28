@@ -3,6 +3,11 @@
 All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-27
+
+### Changed
+- New files now default to the `.gcode` extension in both the main window and the editor's **Save As** dialog. Previously the editor defaulted to `.nc`. All other extensions (`.nc`, `.ngc`, `.tap`, any text file) are still supported.
+
 ## [1.0.0] - 2026-12-27
 
 First public open-source release under the MIT License.
@@ -28,4 +33,5 @@ First public open-source release under the MIT License.
 - Resolved all compiler warnings; CI now builds with warnings treated as errors.
 - In-app help now lists the error types that are actually detected.
 
+[1.0.1]: https://github.com/clharrysmith611/G-CODE-ANALYZER/releases/tag/v1.0.1
 [1.0.0]: https://github.com/clharrysmith611/G-CODE-ANALYZER/releases/tag/v1.0.0
